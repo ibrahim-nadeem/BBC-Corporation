@@ -71,8 +71,8 @@ export const PORTFOLIO = [
 ]
 
 export const TEAM = [
-  ['Faizan Khan', 'Founder', 'faizan'], ['Bushra Mehboob', 'Head of sales', 'bushra'], ['Usman', '3D Designer', 'usman'],
-  ['Ibrahim Butt', 'Execution Manager', 'ibrahim'], ['Moiz Mughal', 'Content Creater', 'moiz'], ['Youhaniz', 'Graphic Designer', 'youhaniz'],
+  ['Faizan Khan', 'Founder', 'faizan'], ['Bushra Mehboob', 'CO-Founder', 'bushra'], ['Usman', '3D Designer', 'usman'],
+  ['Ibrahim Butt', 'Project Manager', 'ibrahim'], ['Moiz Mughal', 'Content Creater', 'moiz'], ['Youhaniz', 'Graphic Designer', 'youhaniz'],
 ]
 
 export const CONTACT = [
