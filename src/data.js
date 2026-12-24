@@ -199,7 +199,7 @@ export const TEAM = [
   ["Ibrahim Butt", "Project Manager", "ibrahim"],
   ["Moiz Mughal", "Content Creater", "moiz"],
   ["Youhaniz", "Graphic Designer", "youhaniz"],
-  
+  ["Hasnain", "Supervisor", "hasnain"],
 ];
 
 export const CONTACT = [

@@ -11,7 +11,7 @@ export default function Team() {
             <div key={n} className="tm rv">
               <div className="tm-ph">
                 <img
-                  src={`/images/team/${f === "ibrahim" ? "Project Manager bbc.webp" : f === "majid" ? "majid.webp" : `${f}.jpg`}`}
+                  src={`/images/team/${f === "ibrahim" ? "Project Manager bbc.webp" : f === "majid" ? "majid.webp" : f === "hasnain" ? "supervisor.webp" : `${f}.jpg`}`}
                   alt={n}
                   loading="lazy"
                 />
