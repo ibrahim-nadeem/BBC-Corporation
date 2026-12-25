@@ -1,11 +1,252 @@
-.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:44px}
-.sv-grid .card{min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.sv-grid h3{color:var(--ink);font-size:1.25rem}
-.sv-ic{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:var(--bg);background:linear-gradient(135deg,var(--blush),var(--rose));box-shadow:0 10px 30px -10px rgba(79,141,255,.7)}
-.sv-img{margin-top:34px;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
-.sv-img img{width:100%;height:auto;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.sv-img:hover img{transform:scale(1.04)}
-.sv-sol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.sv-sol div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;border-radius:20px;border:1px solid var(--line);color:var(--gold);text-align:center;font-size:.8rem;line-height:1.35;transition:.4s}
-.sv-sol div:hover{background:rgba(217,189,143,.1);transform:translateY(-4px)}
-@media(max-width:700px){.sv-sol{grid-template-columns:repeat(2,1fr)}}
+/* heading left, action right */
+.sv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.sv-head h2 {
+  margin: 0;
+}
+.sv-link {
+  padding: 11px 24px;
+  border-radius: 99px;
+  border: 1px solid rgba(156, 195, 255, 0.4);
+  color: var(--blush);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.sv-link:hover {
+  background: var(--blush);
+  color: var(--bg);
+}
+
+/* 2 large cards on top, 3 below */
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+.sv-card {
+  grid-column: span 2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 220px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(156, 195, 255, 0.18);
+  background: linear-gradient(
+    160deg,
+    rgba(30, 58, 130, 0.55),
+    rgba(8, 22, 51, 0.75)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 50px -34px #000;
+  translate: 0 0;
+}
+.sv-card:nth-child(-n + 2) {
+  grid-column: span 3;
+  min-height: 260px;
+}
+.sv-card,
+.sv-card.rv {
+  transition:
+    opacity 0.8s,
+    transform 0.8s,
+    translate 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.sv-card:hover {
+  translate: 0 -8px;
+  border-color: var(--blush);
+  box-shadow: 0 34px 60px -30px rgba(79, 141, 255, 0.85);
+}
+.sv-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    260px circle at var(--mx, 80%) var(--my, 0%),
+    rgba(156, 195, 255, 0.22),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.sv-card:hover::before {
+  opacity: 1;
+}
+.sv-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+.sv-ic {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--blush), var(--rose));
+  box-shadow: 0 12px 30px -10px rgba(79, 141, 255, 0.85);
+}
+.sv-mark {
+  position: absolute;
+  right: -22px;
+  top: -18px;
+  z-index: -1;
+  line-height: 0;
+  color: var(--blush);
+  opacity: 0.07;
+  transition:
+    opacity 0.4s,
+    rotate 0.5s;
+}
+.sv-card:hover .sv-mark {
+  opacity: 0.16;
+  rotate: -10deg;
+}
+
+/* image beside the solutions list */
+.sv-show {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-top: 56px;
+}
+.sv-img {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(156, 195, 255, 0.3);
+  box-shadow: 0 40px 80px -40px rgba(42, 109, 240, 0.85);
+}
+.sv-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sv-img:hover img {
+  transform: scale(1.05);
+}
+.sv-sol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-sol li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--ink);
+  translate: 0 0;
+}
+.sv-sol li,
+.sv-sol li.rv {
+  transition:
+    opacity 0.8s,
+    transform 0.8s,
+    translate 0.3s,
+    border-color 0.3s,
+    background 0.3s;
+}
+.sv-sol li:hover {
+  translate: 4px 0;
+  border-color: var(--gold);
+  background: rgba(217, 189, 143, 0.1);
+}
+.sv-sol i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--gold);
+  background: rgba(217, 189, 143, 0.13);
+}
+
+/* tablet */
+@media (max-width: 980px) {
+  .sv-card,
+  .sv-card:nth-child(-n + 2) {
+    grid-column: span 3;
+    min-height: 200px;
+  }
+  .sv-card:last-child {
+    grid-column: 1/-1;
+  }
+  .sv-show {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+}
+/* phone: compact rows */
+@media (max-width: 600px) {
+  .sv-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sv-grid .sv-card {
+    grid-column: auto;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+  .sv-ic {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+  .sv-mark {
+    display: none;
+  }
+  .sv-link {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 400px) {
+  .sv-sol {
+    grid-template-columns: 1fr;
+  }
+  .sv-sol li {
+    min-height: 60px;
+  }
+}

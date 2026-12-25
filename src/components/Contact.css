@@ -1,9 +1,165 @@
-.ct{background:#eef3fb;color:#0a1b45;text-align:center;padding:clamp(70px,10vw,130px) 0;position:relative;overflow:hidden}
-.ct::before,.ct::after{content:"";position:absolute;width:200px;height:200px;background:#0a2358}
-.ct::before{left:0;top:0;border-bottom-right-radius:100%}.ct::after{right:0;bottom:0;border-top-left-radius:100%}
-.ct-logo{width:min(420px,80vw);margin:0 auto 30px;border-radius:24px;position:relative}
-.ct h2{color:#0a1b45;position:relative}
-.ct-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px;position:relative}
-.ct-list a{display:block;padding:22px 18px;border-radius:20px;background:#fff;border:1px solid #cddcf6;text-decoration:none;font-weight:600;overflow-wrap:anywhere;transition:transform .4s,box-shadow .4s}
-.ct-list a:hover{transform:translateY(-5px);box-shadow:0 18px 40px -18px rgba(42,109,240,.6)}
-.ct-list small{display:block;color:#2a6df0;font-weight:500;margin-bottom:4px}
+.ct {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(70px, 10vw, 130px) 0;
+  color: #fff;
+  background: linear-gradient(160deg, #050d24, #0b2057 55%, #050d24);
+}
+.ct::before,
+.ct::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: ct-drift 12s ease-in-out infinite alternate;
+}
+.ct::before {
+  left: -160px;
+  top: -160px;
+  background: rgba(42, 109, 240, 0.55);
+}
+.ct::after {
+  right: -160px;
+  bottom: -200px;
+  background: rgba(120, 90, 255, 0.4);
+}
+@keyframes ct-drift {
+  to {
+    translate: 80px 40px;
+    scale: 1.15;
+  }
+}
+
+.ct-box {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+}
+.ct-intro h2 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  line-height: 1.05;
+  color: #fff;
+}
+.ct-intro p {
+  margin: 14px 0 30px;
+  font:
+    italic 500 clamp(1.15rem, 2.4vw, 1.6rem)/1.4 "Playfair Display",
+    serif;
+  color: #9cc3ff;
+}
+.ct-logo {
+  display: block;
+  width: min(380px, 100%);
+  border-radius: 24px;
+  box-shadow:
+    0 34px 70px -30px rgba(79, 141, 255, 0.9),
+    0 0 0 1px rgba(156, 195, 255, 0.3);
+}
+
+.ct-list {
+  display: grid;
+  gap: 14px;
+}
+.ct-list a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(156, 195, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  translate: 0 0;
+}
+.ct-list a,
+.ct-list a.rv {
+  transition:
+    opacity 0.8s,
+    transform 0.8s,
+    translate 0.35s,
+    background 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.ct-list i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #9cc3ff, #4f8dff);
+  color: #04122e;
+}
+.ct-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.ct-list small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.ct-list b {
+  margin-left: auto;
+  font-size: 1.4rem;
+  transition: rotate 0.35s;
+}
+.ct-list a:hover,
+.ct-list a:focus-visible {
+  translate: -8px 0;
+  background: #fff;
+  color: #0a1b45;
+  box-shadow: 0 24px 50px -22px rgba(156, 195, 255, 0.9);
+}
+.ct-list a:hover b {
+  rotate: 45deg;
+}
+
+@media (max-width: 860px) {
+  .ct-box {
+    grid-template-columns: 1fr;
+  }
+  .ct-intro {
+    text-align: center;
+  }
+  .ct-logo {
+    margin: auto;
+  }
+}
+@media (max-width: 480px) {
+  .ct-list a {
+    gap: 12px;
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+  .ct-list i {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .ct-list b {
+    display: none;
+  }
+  .ct-list a:hover {
+    translate: 0 -3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct::before,
+  .ct::after {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Podium, CameraMan } from '../components/speakercameraman'
 import './TableScene.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -39,9 +40,9 @@ const LAMPS = [300, 450, 600, 750, 900]
 const STEPS = [
   ['venue', 'Venue & floor plan', 'Hall is empty. Floor plan marked, table positions fixed.'],
   ['stage', 'Stage & aisle', 'Stage platform built and red carpet laid.'],
-  ['wall', 'Backdrop & media', 'Backdrop wall up, LED screens tested.'],
+  ['wall', 'Backdrop & media', 'Backdrop wall up, LED screens tested, media camera recording.'],
   ['light', 'Lighting', 'Truss rigged and stage lights focused.'],
-  ['mic', 'Podium & mic', 'Podium placed on stage. Mic checked and live.'],
+  ['mic', 'Podium & mic', 'Speaker at the podium, mic checked and live.'],
   ['tables', 'Tables & linen', 'Round tables dressed with linen and place settings.'],
   ['flowers', 'Chairs & flowers', 'Chairs placed. Centerpieces and stage florals set.'],
   ['guests', 'Audience seated', 'Crew steps back. Guests take their seats and the event is live.'],
@@ -97,23 +98,6 @@ function Table({ x, y, s, n }) {
           <ellipse key={i} cx={px} cy={py} rx="7" ry="2.6" fill="#fff" opacity=".9" />
         ))}
         <Bouquet />
-      </g>
-    </g>
-  )
-}
-
-function Podium() {
-  return (
-    <g transform="translate(745 321)">
-      <g className="e-pod">
-        <ellipse cx="0" cy="2" rx="40" ry="6" fill="#000" opacity=".4" />
-        <path d="M-30 -50 L30 -50 L26 0 L-26 0 Z" fill="url(#evtWood)" />
-        <polygon points="-34,-50 34,-50 30,-57 -30,-57" fill="#6a5238" />
-        <rect x="-9" y="-40" width="18" height="12" rx="2" fill="#c9a55a" />
-        <path d="M0 -57 Q-2 -78 -12 -88" fill="none" stroke="#9a9aa6" strokeWidth="2.5" strokeLinecap="round" />
-        <ellipse cx="-14" cy="-91" rx="4.5" ry="6" transform="rotate(35 -14 -91)" fill="#1a1a22" stroke="#c9a55a" />
-        <circle className="e-live" cx="-25" cy="-53" r="9" fill="#e5484d" fillOpacity=".25" />
-        <circle className="e-live" cx="-25" cy="-53" r="3" fill="#e5484d" />
       </g>
     </g>
   )
@@ -279,7 +263,7 @@ export default function TableScene() {
           viewBox="0 30 1200 690"
           preserveAspectRatio="xMidYMid meet"
           role="img"
-          aria-label="Event hall being set up: stage, backdrop wall, media screens, lighting, podium, tables, flowers and seated audience"
+          aria-label="Event hall being set up: stage, backdrop wall, media screens, camera operator, lighting, speaker at the podium, tables, flowers and seated audience"
         >
           <defs>
             <linearGradient id="evtLed" x1="0" y1="0" x2="1" y2="1">
@@ -400,8 +384,9 @@ export default function TableScene() {
           <g transform="translate(285 300)"><Bouquet big /></g>
           <g transform="translate(915 300)"><Bouquet big /></g>
 
-          {/* Podium with mic */}
+          {/* Podium with speaker, and media camera man */}
           <Podium />
+          <CameraMan />
 
           {/* Truss and beams */}
           {LAMPS.map((x) => {

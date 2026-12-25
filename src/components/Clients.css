@@ -1,8 +1,157 @@
-.cl-rows{margin-top:50px;display:grid;gap:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cl-row{overflow:hidden}
-.cl-track{display:flex;gap:18px;width:max-content;animation:marq 50s linear infinite}
-.cl-row.rev .cl-track{animation-direction:reverse}
-.cl-row:hover .cl-track{animation-play-state:paused}
-.cl-track img{height:clamp(86px,12vw,128px);width:auto;border-radius:18px;border:1px solid var(--line);transition:transform .4s}
-.cl-track img:hover{transform:scale(1.07)}
-@keyframes marq{to{transform:translateX(-50%)}}
+.cl-title {
+  text-align: center;
+}
+/* tilted 3D wall with a glow behind it */
+.cl-stage {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px;
+  padding: 30px 0 40px;
+  overflow: hidden;
+  perspective: 1100px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+.cl-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    50% 55% at 50% 50%,
+    rgba(42, 109, 240, 0.4),
+    transparent 70%
+  );
+}
+.cl-rows {
+  display: grid;
+  gap: 4px;
+  transform: rotateX(14deg) rotateZ(-2deg) scale(1.06);
+}
+.cl-row {
+  overflow: hidden;
+  padding: 12px 0;
+}
+.cl-track {
+  display: flex;
+  width: max-content;
+  animation: cl-move var(--t, 40s) linear infinite;
+}
+.cl-row.rev .cl-track {
+  animation-direction: reverse;
+}
+.cl-row:hover .cl-track {
+  animation-play-state: paused;
+}
+@keyframes cl-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* margin (not gap) keeps the loop seamless */
+.cl-card {
+  position: relative;
+  flex: none;
+  margin: 0 20px 0 0;
+  padding: 6px;
+  border-radius: 24px;
+  border: 1px solid rgba(156, 195, 255, 0.25);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.03)
+  );
+  box-shadow: 0 24px 40px -24px #000;
+  transition:
+    translate 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s,
+    opacity 0.35s,
+    filter 0.35s;
+}
+.cl-card img {
+  display: block;
+  height: clamp(90px, 12vw, 136px);
+  width: auto;
+  border-radius: 18px;
+}
+.cl-card figcaption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 22px 8px 8px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(transparent, rgba(4, 10, 28, 0.92));
+  color: #fff;
+  font-size: 0.76rem;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+@media (hover: hover) {
+  .cl-row:hover .cl-card {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+  .cl-row .cl-card:hover {
+    opacity: 1;
+    filter: none;
+    translate: 0 -8px;
+    border-color: var(--blush);
+    box-shadow: 0 22px 40px -14px rgba(79, 141, 255, 0.85);
+  }
+  .cl-card:hover figcaption {
+    opacity: 1;
+  }
+}
+@media (max-width: 600px) {
+  .cl-rows {
+    transform: rotateX(8deg) rotateZ(-1deg);
+  }
+  .cl-card {
+    margin-right: 12px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+  .cl-card img {
+    border-radius: 14px;
+  }
+}
+/* reduced motion: a still, wrapped grid without the duplicates */
+@media (prefers-reduced-motion: reduce) {
+  .cl-stage {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .cl-rows {
+    transform: none;
+  }
+  .cl-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 0;
+  }
+  .cl-card[aria-hidden] {
+    display: none;
+  }
+}
