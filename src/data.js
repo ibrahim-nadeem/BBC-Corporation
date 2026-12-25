@@ -192,8 +192,8 @@ export const PORTFOLIO = [
 ];
 
 export const TEAM = [
-  ["Faizan Khan", "Founder", "faizan"],
-  ["Bushra Mehboob", "CO-Founder", "bushra"],
+  ["Faizan Khan", "Managing Director", "faizan"],
+  ["Bushra Mehboob", "Managing Sales", "bushra"],
   ["Majid Shamrez", "Marketing Director", "majid"],
   ["Usman", "3D Designer", "usman"],
   ["Ibrahim Butt", "Project Manager", "ibrahim"],
