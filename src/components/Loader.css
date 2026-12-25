@@ -1,7 +1,124 @@
-.loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;text-align:center}
-.ld-in{width:min(420px,84vw)}
-.ld-logo{width:100%;border-radius:20px}
-.ld-flowers{display:flex;justify-content:center;gap:14px;color:var(--blush);margin-bottom:14px}
-.ld-bar{height:2px;background:var(--line);margin-top:22px;overflow:hidden}
-.ld-bar i{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--blush))}
-.ld-n{margin-top:10px;font-size:.8rem;letter-spacing:.3em;color:var(--blush)}
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* two curtain halves */
+.ld-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: repeating-linear-gradient(
+    90deg,
+    #050d24 0,
+    #0d2159 45px,
+    #050d24 90px
+  );
+}
+.ld-half.left {
+  left: 0;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
+}
+.ld-half.right {
+  right: 0;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+}
+.ld-half::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(transparent, #9cc3ff, transparent);
+  box-shadow: 0 0 24px 4px rgba(79, 141, 255, 0.8);
+}
+.ld-half.left::after {
+  right: 0;
+}
+.ld-half.right::after {
+  left: 0;
+}
+
+.ld-in {
+  position: relative;
+  width: min(400px, 80vw);
+}
+.ld-in::before {
+  content: "";
+  position: absolute;
+  inset: -45% -35%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(42, 109, 240, 0.65),
+    transparent
+  );
+}
+.ld-frame {
+  padding: 2px;
+  border-radius: 24px;
+  background: conic-gradient(
+    from var(--spin),
+    rgba(156, 195, 255, 0.2) 0 60%,
+    #9cc3ff 80%,
+    #4f8dff 90%,
+    rgba(156, 195, 255, 0.2)
+  );
+  box-shadow: 0 34px 80px -30px rgba(79, 141, 255, 0.9);
+  animation: ld-spin 2.5s linear infinite;
+}
+@keyframes ld-spin {
+  to {
+    --spin: 360deg;
+  }
+}
+.ld-logo {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+}
+.ld-n {
+  margin-top: 26px;
+  font:
+    500 clamp(2.6rem, 11vw, 4rem)/1 "Playfair Display",
+    serif;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(79, 141, 255, 0.9);
+}
+.ld-n small {
+  margin-left: 4px;
+  font-size: 0.4em;
+  color: var(--blush);
+}
+.ld-bar {
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 9px;
+  background: rgba(156, 195, 255, 0.18);
+  overflow: hidden;
+}
+.ld-bar i {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #4f8dff, #cfe0ff);
+  box-shadow: 0 0 16px #4f8dff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-frame {
+    animation: none;
+  }
+}
